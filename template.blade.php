@@ -54,10 +54,10 @@
                             type="{{ $field['type'] }}"
                             id="{{ $field['id'] }}"
                             name="{{ $field['name'] }}"
-                            {{ ! empty($field['placeholder']) ? "placeholder={$field['placeholder']}" : '' }}
-                            {{ ! empty($field['autocomplete']) ? "autocomplete={$field['autocomplete']}" : '' }}
-                            {{ ! empty($field['required']) ? 'required' : '' }}
-                            {{ ! empty($field['error']) ? 'aria-invalid=true' : '' }}
+                            {!! ! empty($field['placeholder']) ? sprintf('placeholder="%s"', $field['placeholder']) : '' !!}
+                            {!! ! empty($field['autocomplete']) ? sprintf('autocomplete="%s"', $field['autocomplete']) : '' !!}
+                            {!! ! empty($field['required']) ? 'required' : '' !!}
+                            {!! ! empty($field['error']) ? 'aria-invalid=true' : '' !!}
                             x-bind:aria-invalid="hasError('{{ $field['id'] }}')"
                         />
 
@@ -68,9 +68,9 @@
                             id="{{ $field['id'] }}"
                             name="{{ $field['name'] }}"
                             rows="6"
-                            {{ ! empty($field['placeholder']) ? "placeholder={$field['placeholder']}" : '' }}
-                            {{ ! empty($field['required']) ? 'required' : '' }}
-                            {{ ! empty($field['error']) ? 'aria-invalid=true' : '' }}
+                            {!! ! empty($field['placeholder']) ? sprintf('placeholder="%s"', $field['placeholder']) : '' !!}
+                            {!! ! empty($field['required']) ? 'required' : '' !!}
+                            {!! ! empty($field['error']) ? 'aria-invalid=true' : '' !!}
                             x-bind:aria-invalid="hasError('{{ $field['id'] }}')"
                         ></textarea>
 
