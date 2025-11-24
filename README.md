@@ -86,9 +86,9 @@ public function post(): void
             'message' => join(
                 "\r\n",
                 [
-                    "Name: {$data['name']}",
-                    "Email: {$data['email']}",
-                    "Message: {$data['message']}",
+                    sprintf(__('Name: %s', 'vilare'), esc_html($data['name'])),
+                    sprintf(__('Email: %s', 'vilare'), esc_html($data['email'])),
+                    sprintf(__('Message: %s', 'vilare'), esc_html($data['message'])),
                 ]
             ),
             'headers' => [
@@ -153,9 +153,9 @@ public function ajax()
             'message' => join(
                 "\r\n",
                 [
-                    "Name: {$data['name']}",
-                    "Email: {$data['email']}",
-                    "Message: {$data['message']}",
+                    sprintf(__('Name: %s', 'vilare'), esc_html($data['name'])),
+                    sprintf(__('Email: %s', 'vilare'), esc_html($data['email'])),
+                    sprintf(__('Message: %s', 'vilare'), esc_html($data['message'])),
                 ]
             ),
             'headers' => [
