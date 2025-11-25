@@ -26,26 +26,6 @@
                     '-required' => ! empty($field['required']),
                 ])
             >
-                @if (! empty($field['label']))
-                    <label
-                        class="block-form__label"
-                        for="{{ $field['id'] }}"
-                    >
-                        {{ $field['label'] }}
-                    </label>
-                @endif
-
-                <p
-                    class="block-form__error"
-                    role="alert"
-                    aria-live="polite"
-                    x-show="hasError('{{ $field['id'] }}')"
-                    x-html="getError('{{ $field['id'] }}')"
-                    {{ empty($field['error']) ? 'x-cloak' : '' }}
-                >
-                    {{ ! empty($field['error']) ? esc_html($field['error']) : '' }}
-                </p>
-
                 @switch($field['type'])
                     @case('email')
                     @case('text')
@@ -75,6 +55,15 @@
                         ></textarea>
 
                         @break
+                    @case('checkbox')
+                        <input
+                            class="block-form__input"
+                            type="checkbox"
+                            id="{{ $field['id'] }}"
+                            name="{{ $field['name'] }}"
+                        />
+
+                        @break
                     @case('hidden')
                         <input
                             class="block-form__input"
@@ -86,6 +75,26 @@
 
                         @break
                 @endswitch
+
+                @if (! empty($field['label']))
+                    <label
+                        class="block-form__label"
+                        for="{{ $field['id'] }}"
+                    >
+                        {!! wp_kses_post($field['label']) !!}
+                    </label>
+                @endif
+
+                <p
+                    class="block-form__error"
+                    role="alert"
+                    aria-live="polite"
+                    x-show="hasError('{{ $field['id'] }}')"
+                    x-html="getError('{{ $field['id'] }}')"
+                    {{ empty($field['error']) ? 'x-cloak' : '' }}
+                >
+                    {{ ! empty($field['error']) ? wp_kses_post($field['error']) : '' }}
+                </p>
             </fieldset>
         @endforeach
 
@@ -98,7 +107,7 @@
             x-bind:role="hasSuccess() ? 'status' : 'alert'"
             {{ is_null($success) ? 'x-cloak' : '' }}
         >
-            {{ ! empty($success) ? $labels['success'] : $labels['failed'] }}
+            {!! ! empty($success) ? wp_kses_post($labels['success']) : wp_kses_post($labels['failed']) !!}
         </p>
 
         <x-button

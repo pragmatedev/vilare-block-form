@@ -14,7 +14,7 @@ class Form extends Block
             [
                 'action' => 'required|string',
                 'fields' => 'required|array',
-                'fields.*.type' => 'required|in:email,text,textarea,hidden',
+                'fields.*.type' => 'required|in:email,text,textarea,checkbox,hidden',
                 'fields.*.id' => 'required|string',
                 'fields.*.name' => 'required|string',
                 'fields.*.label' => 'required_unless:fields.*.type,hidden|string',
