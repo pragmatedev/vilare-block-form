@@ -106,7 +106,7 @@
             class="block-form__submit"
             x-bind:disabled="loading"
         >
-            {{ __('Submit', 'vilare') }}
+            {{ $labels['submit'] }}
         </x-button>
     </form>
 </div>
