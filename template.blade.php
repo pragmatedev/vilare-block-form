@@ -21,10 +21,9 @@
     >
         @foreach ($fields as $field)
             <fieldset
-                @class([
-                    "block-form__fieldset -$field[type]",
-                    '-required' => ! empty($field['required']),
-                ])
+                @class(['block-form__fieldset', '-required' => ! empty($field['required'])])
+                data-id="{{ $field['id'] }}"
+                data-type="{{ $field['type'] }}"
             >
                 @switch($field['type'])
                     @case('email')
@@ -67,7 +66,11 @@
                     @case('radio')
                         <div class="block-form__input-group">
                             @foreach ($field['options'] as $option)
-                                <div class="block-form__fieldset -radio">
+                                <fieldset
+                                    class="block-form__fieldset"
+                                    data-id="{{ $field['id'] }}-{{ $option['value'] }}"
+                                    data-type="{{ $field['type'] }}"
+                                >
                                     <input
                                         class="block-form__input"
                                         type="radio"
@@ -82,7 +85,7 @@
                                     >
                                         {!! wp_kses_post($option['label']) !!}
                                     </label>
-                                </div>
+                                </fieldset>
                             @endforeach
                         </div>
 
@@ -114,6 +117,7 @@
                     @endif
                 @endif
 
+                <!-- prettier-ignore -->
                 <p
                     class="block-form__error"
                     role="alert"
@@ -121,9 +125,8 @@
                     x-show="hasError('{{ $field['id'] }}')"
                     x-html="getError('{{ $field['id'] }}')"
                     {{ empty($field['error']) ? 'x-cloak' : '' }}
-                >
-                    {{ ! empty($field['error']) ? wp_kses_post($field['error']) : '' }}
-                </p>
+                >{{ ! empty($field['error']) ? wp_kses_post($field['error']) : '' }}</p>
+                <!-- prettier-ignore -->
             </fieldset>
         @endforeach
 

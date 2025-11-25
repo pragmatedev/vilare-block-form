@@ -1,9 +1,6 @@
 .block-form {
   $this: &;
 
-  @extend %font-secondary;
-  @extend %text-ui-md;
-
   &__form {
     display: flex;
     flex-direction: column;
@@ -26,6 +23,10 @@
 
   &__label {
     order: 1;
+
+    a {
+      color: inherit;
+    }
   }
 
   &__error {
@@ -41,6 +42,7 @@
     border-radius: 0;
     font-family: inherit;
     appearance: none;
+    background-color: transparent;
 
     &::placeholder {
       color: #666;
@@ -87,10 +89,6 @@
     padding: 0;
     border: 0;
 
-    &.-hidden {
-      display: none;
-    }
-
     &.-required {
       #{$this}__label::after {
         content: '*';
@@ -98,7 +96,15 @@
       }
     }
 
-    &.-checkbox {
+    &[data-type='hidden'] {
+      display: none;
+
+      &:has(#{$this}__error:not(:empty)) {
+        display: block;
+      }
+    }
+
+    &[data-type='checkbox'] {
       flex-wrap: nowrap;
 
       #{$this}__label {
@@ -114,7 +120,7 @@
       }
     }
 
-    &.-radio {
+    &[data-type='radio'] {
       #{$this}__input {
         order: 1;
       }
@@ -131,7 +137,7 @@
 
   &__submit {
     position: relative;
-    min-height: 4rem;
+    min-height: 3.5rem;
 
     &::after {
       content: '';
