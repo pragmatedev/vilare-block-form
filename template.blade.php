@@ -64,6 +64,29 @@
                         />
 
                         @break
+                    @case('radio')
+                        <div class="block-form__input-group">
+                            @foreach ($field['options'] as $option)
+                                <div class="block-form__fieldset -radio">
+                                    <input
+                                        class="block-form__input"
+                                        type="radio"
+                                        id="{{ $field['id'] }}-{{ $option['value'] }}"
+                                        name="{{ $field['name'] }}"
+                                        value="{{ $option['value'] }}"
+                                    />
+
+                                    <label
+                                        class="block-form__label"
+                                        for="{{ $field['id'] }}-{{ $option['value'] }}"
+                                    >
+                                        {!! wp_kses_post($option['label']) !!}
+                                    </label>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        @break
                     @case('hidden')
                         <input
                             class="block-form__input"
