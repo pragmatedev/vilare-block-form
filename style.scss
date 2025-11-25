@@ -4,10 +4,6 @@
   @extend %font-secondary;
   @extend %text-ui-md;
 
-  &__notice {
-    margin: 0;
-  }
-
   &__form {
     display: flex;
     flex-direction: column;
@@ -27,6 +23,29 @@
       }
     }
   }
+
+  &__label {
+    order: 1;
+  }
+
+  &__error {
+    order: 2;
+    margin: 0;
+    color: red;
+  }
+
+  &__input {
+    order: 3;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #000;
+    font-family: inherit;
+
+    &::placeholder {
+      color: #666;
+    }
+  }
+
 
   &__fieldset {
     display: flex;
@@ -48,16 +67,8 @@
     }
   }
 
-  &__input,
-  &__textarea {
-    width: 100%;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #000;
-    font-family: inherit;
-
-    &::placeholder {
-      color: #666;
-    }
+  &__notice {
+    margin: 0;
   }
 
   &__submit {
@@ -84,10 +95,5 @@
         display: block;
       }
     }
-  }
-
-  &__error {
-    margin: 0;
-    color: red;
   }
 }

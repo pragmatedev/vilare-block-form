@@ -19,19 +19,33 @@ document.addEventListener('alpine:init', () => {
       this.loading = true;
 
       this.clearErrors();
-      this.clearNotice();
+      this.setSuccess(null);
 
       const response = await ajax({}, new FormData(this.form));
 
       if (response.success) {
         this.form.reset();
         this.setSuccess(true);
-        this.setNotice(response.data.notice);
-        this.setErrors(response.data.errors);
+
+        if (response.data.notice) {
+          this.setNotice(response.data.notice);
+        }
+
+        if (response.data.errors) {
+          this.setErrors(response.data.errors);
+        }
       } else {
         this.setSuccess(false);
-        this.setNotice(response.data.notice);
-        this.setErrors(response.data.errors);
+
+        if (response.data.notice) {
+          this.setNotice(response.data.notice);
+        } else {
+          this.setNotice(response.data.message);
+        }
+
+        if (response.data.errors) {
+          this.setErrors(response.data.errors);
+        }
       }
 
       this.loading = false;
@@ -72,27 +86,33 @@ document.addEventListener('alpine:init', () => {
     },
 
     hasNotice() {
-      return typeof this.config.notice !== 'undefined' ? !!this.config.notice : false;
+      return !!this.getNotice();
     },
 
     getNotice() {
-      return this.hasNotice() ? this.config.notice : '';
+      if (this.config.success === true) {
+        return this.config.labels.success;
+      } else if (this.config.success === false) {
+        return this.config.labels.failed;
+      } else {
+        return '';
+      }
     },
 
     setNotice(notice) {
-      this.config.notice = notice;
-    },
-
-    clearNotice() {
-      this.setNotice('');
+      if (this.config.success === true) {
+        this.config.labels.success = notice;
+      } else if (this.config.success === false) {
+        this.config.labels.failed = notice;
+      }
     },
 
     hasSuccess() {
-      return typeof this.config.success !== 'undefined' ? !!this.config.success : false;
+      return this.config.success === true;
     },
 
     setSuccess(success) {
-      this.config.success = !!success;
+      this.config.success = success;
     },
   }));
 });

@@ -6,7 +6,7 @@
             'data-config' => wp_json_encode([
                 'action' => $action,
                 'fields' => $fields,
-                'notice' => $notice,
+                'labels' => $labels,
                 'success' => $success,
             ]),
         ])
@@ -64,10 +64,10 @@
                         @break
                     @case('textarea')
                         <textarea
-                            class="block-form__textarea"
+                            class="block-form__input"
                             id="{{ $field['id'] }}"
                             name="{{ $field['name'] }}"
-                            rows="6"
+                            rows="8"
                             {!! ! empty($field['placeholder']) ? sprintf('placeholder="%s"', $field['placeholder']) : '' !!}
                             {!! ! empty($field['required']) ? 'required' : '' !!}
                             {!! ! empty($field['error']) ? 'aria-invalid=true' : '' !!}
@@ -77,6 +77,7 @@
                         @break
                     @case('hidden')
                         <input
+                            class="block-form__input"
                             type="hidden"
                             id="{{ $field['id'] }}"
                             name="{{ $field['name'] }}"
@@ -89,16 +90,15 @@
         @endforeach
 
         <p
-            class="block-form__notice {{ ! empty($success) ? '-success' : '-error' }}"
-            role="{{ ! empty($success) ? 'status' : 'alert' }}"
+            class="block-form__notice"
+            role="{{ $success !== false ? 'status' : 'alert' }}"
             aria-live="polite"
             x-show="hasNotice()"
             x-html="getNotice()"
-            x-bind:class="{ '-success': hasSuccess(), '-error': ! hasSuccess() }"
             x-bind:role="hasSuccess() ? 'status' : 'alert'"
-            {{ empty($notice) ? 'x-cloak' : '' }}
+            {{ is_null($success) ? 'x-cloak' : '' }}
         >
-            {{ $notice }}
+            {{ ! empty($success) ? $labels['success'] : $labels['failed'] }}
         </p>
 
         <x-button

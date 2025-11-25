@@ -59,13 +59,15 @@ public function post(): void
             'name' => ! empty($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '',
             'email' => ! empty($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '',
             'message' => ! empty($_POST['message']) ? sanitize_text_field(wp_unslash($_POST['message'])) : '',
+            'action' => ! empty($_POST['action']) ? sanitize_text_field(wp_unslash($_POST['action'])) : '',
             'nonce' => ! empty($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '',
             'referer' => ! empty($_POST['referer']) ? sanitize_text_field(wp_unslash($_POST['referer'])) : '',
         ],
         [
             'name' => 'required|string',
-            'email' => 'required|string',
-            'message' => 'required|string',
+            'email' => 'required|email',
+            'message' => 'required|string|min:25',
+            'action' => 'required|string',
             'nonce' => 'required|string',
             'referer' => 'nullable|url',
         ]
@@ -75,7 +77,7 @@ public function post(): void
 
     if (is_wp_error($data)) {
         $data->export_to($error);
-    } elseif (! wp_verify_nonce($data['nonce'], 'contact')) {
+    } elseif (! wp_verify_nonce($data['nonce'], $data['action'])) {
         $error->add('nonce', __('The nonce field is invalid.', 'vilare'));
     }
 

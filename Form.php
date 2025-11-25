@@ -24,9 +24,10 @@ class Form extends Block
                 'fields.*.autocomplete' => 'present|string',
                 'fields.*.error' => 'present|string',
                 'labels' => 'required|array',
-                'labels.*' => 'required|string',
-                'notice' => 'present|string',
-                'success' => 'present|boolean',
+                'labels.submit' => 'required|string',
+                'labels.success' => 'required|string',
+                'labels.failed' => 'required|string',
+                'success' => 'nullable|boolean',
             ]
         );
         $this->setData(
@@ -35,9 +36,10 @@ class Form extends Block
                 'fields' => [],
                 'labels' => [
                     'submit' => __('Submit', 'vilare'),
+                    'success' => __('Your message has been sent.', 'vilare'),
+                    'failed' => __('Your message has not been sent.', 'vilare'),
                 ],
-                'notice' => '',
-                'success' => false,
+                'success' => isset($_GET['success']) ? ! empty($_GET['success']) : null,
             ]
         );
     }
@@ -90,24 +92,6 @@ class Form extends Block
             ],
             $data['fields']
         );
-
-        return $data;
-    }
-
-    /**
-     * @filter vilare_blocks_form_data 1
-     */
-    public function setNotice(array $data): array
-    {
-        if (isset($_GET['success'])) {
-            if (! empty($_GET['success'])) {
-                $data['success'] = true;
-                $data['notice'] = __('Your message has been sent successfully.', 'vilare');
-            } else {
-                $data['success'] = false;
-                $data['notice'] = __('Your message has not been sent.', 'vilare');
-            }
-        }
 
         return $data;
     }
