@@ -23,6 +23,8 @@ class Form extends Block
                 'fields.*.required' => 'present|boolean',
                 'fields.*.autocomplete' => 'present|string',
                 'fields.*.error' => 'present|string',
+                'labels' => 'required|array',
+                'labels.*' => 'required|string',
                 'notice' => 'present|string',
                 'success' => 'present|boolean',
             ]
@@ -31,6 +33,9 @@ class Form extends Block
             [
                 'action' => '',
                 'fields' => [],
+                'labels' => [
+                    'submit' => __('Submit', 'vilare'),
+                ],
                 'notice' => '',
                 'success' => false,
             ]
