@@ -29,6 +29,7 @@ class Form extends Block
                 'labels.success' => 'required|string',
                 'labels.failed' => 'required|string',
                 'success' => 'nullable|boolean',
+                'redirect' => 'nullable|safe_url',
             ]
         );
         $this->setData(
@@ -41,6 +42,7 @@ class Form extends Block
                     'failed' => __('Your message has not been sent.', 'vilare'),
                 ],
                 'success' => isset($_GET['success']) ? ! empty($_GET['success']) : null,
+                'redirect' => '',
             ]
         );
     }
@@ -70,6 +72,15 @@ class Form extends Block
             'name' => 'referer',
             'value' => home_url(add_query_arg(null, null)),
         ];
+
+        if (! empty($data['redirect'])) {
+            $data['fields'][] = [
+                'type' => 'hidden',
+                'id' => 'redirect',
+                'name' => 'redirect',
+                'value' => $data['redirect'],
+            ];
+        }
 
         return $data;
     }

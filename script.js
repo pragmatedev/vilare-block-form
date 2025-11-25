@@ -23,6 +23,12 @@ document.addEventListener('alpine:init', () => {
 
       const response = await ajax({}, new FormData(this.form));
 
+      if (response.success && response.data.redirect) {
+        window.location.href = response.data.redirect;
+
+        return;
+      }
+
       if (response.success) {
         this.form.reset();
         this.setSuccess(true);
