@@ -100,12 +100,18 @@
                 @endswitch
 
                 @if (! empty($field['label']))
-                    <label
-                        class="block-form__label"
-                        for="{{ $field['id'] }}"
-                    >
-                        {!! wp_kses_post($field['label']) !!}
-                    </label>
+                    @if ($field['type'] === 'radio')
+                        <div class="block-form__label">
+                            {!! wp_kses_post($field['label']) !!}
+                        </div>
+                    @else
+                        <label
+                            class="block-form__label"
+                            for="{{ $field['id'] }}"
+                        >
+                            {!! wp_kses_post($field['label']) !!}
+                        </label>
+                    @endif
                 @endif
 
                 <p
