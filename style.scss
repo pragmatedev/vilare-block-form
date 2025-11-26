@@ -50,7 +50,7 @@
 
     &[type='text'],
     &[type='email'],
-    &[type='textarea'] {
+    &:is(textarea) {
       width: 100%;
       padding: 1rem 1.25rem;
     }

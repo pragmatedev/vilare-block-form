@@ -21,13 +21,13 @@ document.addEventListener('alpine:init', () => {
       this.clearErrors();
       this.setSuccess(null);
 
-      const payload = {};
+      const data = new FormData(this.form);
 
-      if (typeof window.vilare.captcha === 'function') {
-        payload.captcha = await window.vilare.captcha();
+      if (data.has('captcha')) {
+        data.set('captcha', await window.vilare.captcha());
       }
 
-      const response = await ajax(payload, new FormData(this.form));
+      const response = await ajax({}, data);
 
       if (response.success && response.data.redirect) {
         window.location.href = response.data.redirect;
