@@ -27,6 +27,7 @@
             >
                 @switch($field['type'])
                     @case('email')
+                    @case('number')
                     @case('text')
                         <input
                             class="block-form__input"
@@ -61,6 +62,37 @@
                             id="{{ $field['id'] }}"
                             name="{{ $field['name'] }}"
                         />
+
+                        @break
+                    @case('select')
+                        <select
+                            class="block-form__input"
+                            id="{{ $field['id'] }}"
+                            name="{{ $field['name'] }}"
+                            {!! ! empty($field['autocomplete']) ? sprintf('autocomplete="%s"', $field['autocomplete']) : '' !!}
+                            {!! ! empty($field['required']) ? 'required' : '' !!}
+                            {!! ! empty($field['error']) ? 'aria-invalid=true' : '' !!}
+                            x-bind:aria-invalid="hasError('{{ $field['id'] }}')"
+                        >
+                            @if (! empty($field['placeholder']))
+                                <option
+                                    value=""
+                                    {!! ! empty($field['required']) ? 'disabled' : '' !!}
+                                    @selected(empty($field['value']))
+                                >
+                                    {{ $field['placeholder'] }}
+                                </option>
+                            @endif
+
+                            @foreach ($field['options'] as $option)
+                                <option
+                                    value="{{ $option['value'] }}"
+                                    @selected((string) ($field['value'] ?? '') === (string) $option['value'])
+                                >
+                                    {!! wp_kses_post($option['label']) !!}
+                                </option>
+                            @endforeach
+                        </select>
 
                         @break
                     @case('radio')

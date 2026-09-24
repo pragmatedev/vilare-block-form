@@ -13,6 +13,7 @@
 
     input,
     textarea,
+    select,
     button {
       &:focus-visible {
         outline: #000 dashed 0.1rem;
@@ -50,9 +51,19 @@
 
     &[type='text'],
     &[type='email'],
-    &:is(textarea) {
+    &[type='number'],
+    &:is(textarea, select) {
       width: 100%;
       padding: 1rem 1.25rem;
+    }
+
+    &:is(select) {
+      padding-right: 3rem;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='14' height='10' viewBox='0 0 14 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.3551 0C13.1893 0.000349019 13.6389 1.13857 13.0963 1.87695L7.40885 9.60254C7.37655 9.64619 7.34088 9.68776 7.30338 9.72656C6.89293 10.1352 6.27645 10.0791 5.92643 9.60254L0.237949 1.87695C-0.306593 1.13846 0.143842 0 0.978183 0H12.3551Z' fill='black'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.25rem center;
+      background-size: 0.875rem;
     }
 
     &[type='checkbox'],

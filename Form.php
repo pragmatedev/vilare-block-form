@@ -14,7 +14,7 @@ class Form extends Block
             [
                 'action' => 'required|string',
                 'fields' => 'required|array',
-                'fields.*.type' => 'required|in:email,text,textarea,checkbox,radio,hidden',
+                'fields.*.type' => 'required|in:email,text,number,textarea,checkbox,radio,select,hidden',
                 'fields.*.id' => 'required|string',
                 'fields.*.name' => 'required|string',
                 'fields.*.label' => 'required_unless:fields.*.type,radio,hidden|string',
@@ -22,7 +22,7 @@ class Form extends Block
                 'fields.*.placeholder' => 'present|string',
                 'fields.*.required' => 'present|boolean',
                 'fields.*.autocomplete' => 'present|string',
-                'fields.*.options' => 'required_if:fields.*.type,radio|array',
+                'fields.*.options' => 'required_if:fields.*.type,radio,select|array',
                 'fields.*.error' => 'present|string',
                 'labels' => 'required|array',
                 'labels.submit' => 'required|string',
