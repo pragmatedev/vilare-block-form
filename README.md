@@ -130,6 +130,7 @@ public function ajax()
             'message' => ! empty($_POST['message']) ? sanitize_text_field(wp_unslash($_POST['message'])) : '',
             'nonce' => ! empty($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '',
             'referer' => ! empty($_POST['referer']) ? sanitize_text_field(wp_unslash($_POST['referer'])) : '',
+            'redirect' => ! empty($_POST['redirect']) ? esc_url_raw(wp_unslash($_POST['redirect'])) : '',
         ],
         [
             'name' => 'required|string',
@@ -137,6 +138,7 @@ public function ajax()
             'message' => 'required|string',
             'nonce' => 'required|string',
             'referer' => 'nullable|url',
+            'redirect' => 'nullable|safe_url',
         ]
     );
 
@@ -187,6 +189,7 @@ public function ajax()
             [
                 'notice' => __('Your message has been sent successfully.', 'vilare'),
                 'errors' => [],
+                'redirect' => ! empty($data['redirect']) ? wp_validate_redirect($data['redirect'], '') : '',
             ]
         );
     }
