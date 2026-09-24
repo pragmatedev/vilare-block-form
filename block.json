@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "name": "acf/form",
+  "title": "Form",
+  "category": "common",
+  "keywords": ["vilare"],
+  "supports": {
+    "anchor": true,
+    "jsx": false
+  },
+  "style": "block-form-style",
+  "script": "block-form-script",
+  "acf": {
+    "mode": "preview"
+  }
+}
